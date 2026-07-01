@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورشة الاستراتيجية · Privex Founders OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@700;800&display=swap" rel="stylesheet">
+<!--
+============================================================
+ PROJECT_INFO
+ Project      : Privex Founders Operating System
+ Phase        : 2 (Workshops)
+ File         : strategy.html
+ Type         : Enterprise Internal Software (NOT a landing page)
+ Storage      : localStorage — shared keys prefixed "privex_"
+ Design       : Dark glassmorphism · Blue/Purple accent · RTL Arabic
+ Continuity   : Shares sidebar/topbar/components + storage schema
+                with Phase 1 (index/company/management/finance/marketing)
+============================================================
+-->
+<style>
+:root{
+  --bg:#0A0D14;
+  --bg-elev:#10131C;
+  --bg-elev-2:#151926;
+  --glass:rgba(255,255,255,.045);
+  --glass-strong:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.09);
+  --border-soft:rgba(255,255,255,.05);
+  --text:#E7EAF2;
+  --text-dim:#8B93A8;
+  --text-faint:#5B6376;
+  --blue:#4C6FFF;
+  --blue-soft:rgba(76,111,255,.15);
+  --purple:#9B5CFF;
+  --purple-soft:rgba(155,92,255,.15);
+  --grad:linear-gradient(135deg,#4C6FFF 0%,#9B5CFF 100%);
+  --success:#34D399;
+  --success-soft:rgba(52,211,153,.14);
+  --warning:#FBBF24;
+  --warning-soft:rgba(251,191,36,.14);
+  --danger:#F87171;
+  --danger-soft:rgba(248,113,113,.14);
+  --radius-sm:10px;
+  --radius:14px;
+  --radius-lg:20px;
+  --sidebar-w:264px;
+  --topbar-h:64px;
+  --shadow:0 8px 30px rgba(0,0,0,.35);
+  --shadow-sm:0 4px 14px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(circle at 85% -10%, rgba(76,111,255,.10), transparent 45%),
+    radial-gradient(circle at -10% 30%, rgba(155,92,255,.08), transparent 40%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Tajawal',-apple-system,'Segoe UI',sans-serif;
+  min-height:100vh;
+  direction:rtl;
+  font-size:15px;
+  line-height:1.6;
+}
+h1,h2,h3,h4,.font-display{font-family:'Cairo',var(--tajawal,'Tajawal'),sans-serif}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--glass-strong)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+
+/* ===== Layout ===== */
+.app{display:flex;min-height:100vh}
+.main{flex:1;margin-right:var(--sidebar-w);min-width:0;display:flex;flex-direction:column}
+.content{padding:24px 28px 60px;max-width:1180px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+
+/* ===== Sidebar ===== */
+.sidebar{
+  position:fixed;top:0;right:0;bottom:0;width:var(--sidebar-w);
+  background:linear-gradient(180deg,var(--bg-elev),var(--bg-elev-2));
+  border-left:1px solid var(--border);
+  display:flex;flex-direction:column;
+  z-index:40;
+  transition:transform .25s ease;
+}
+.sidebar-brand{
+  display:flex;align-items:center;gap:10px;
+  padding:20px 18px;border-bottom:1px solid var(--border-soft);
+}
+.brand-mark{
+  width:36px;height:36px;border-radius:10px;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;color:#fff;flex-shrink:0;
+  box-shadow:0 4px 16px rgba(76,111,255,.35);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text b{font-family:'Cairo',sans-serif;font-size:14.5px}
+.brand-text span{font-size:11px;color:var(--text-faint)}
+.sidebar-scroll{flex:1;overflow-y:auto;padding:14px 12px}
+.nav-group-label{
+  font-size:11px;color:var(--text-faint);padding:14px 10px 6px;
+  letter-spacing:.04em;font-weight:700;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:var(--radius-sm);
+  color:var(--text-dim);font-size:13.5px;font-weight:600;
+  margin-bottom:2px;transition:background .15s,color .15s;
+  border:1px solid transparent;position:relative;
+}
+.nav-item .ic{width:18px;text-align:center;font-size:15px;opacity:.85}
+.nav-item:hover{background:var(--glass);color:var(--text)}
+.nav-item.active{
+  background:linear-gradient(90deg,var(--blue-soft),var(--purple-soft));
+  color:#fff;border-color:var(--border);
+}
+.nav-item.active::before{
+  content:"";position:absolute;right:-12px;top:8px;bottom:8px;width:3px;
+  background:var(--grad);border-radius:4px;
+}
+.nav-item .badge-dot{
+  margin-right:auto;font-size:9.5px;background:var(--glass-strong);
+  color:var(--text-faint);padding:1px 6px;border-radius:20px;font-weight:700;
+}
+.sidebar-foot{padding:14px 18px;border-top:1px solid var(--border-soft);font-size:11px;color:var(--text-faint)}
+
+/* ===== Topbar ===== */
+.topbar{
+  position:sticky;top:0;z-index:30;height:var(--topbar-h);
+  display:flex;align-items:center;gap:14px;
+  padding:0 26px;background:rgba(10,13,20,.72);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border-soft);
+}
+.topbar-crumb{font-size:12.5px;color:var(--text-faint);display:flex;align-items:center;gap:6px}
+.topbar-crumb b{color:var(--text-dim);font-weight:700}
+.topbar-spacer{flex:1}
+.topbar-menu-btn{display:none;background:var(--glass);border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:10px;align-items:center;justify-content:center}
+.topbar-pill{
+  display:flex;align-items:center;gap:8px;background:var(--glass);
+  border:1px solid var(--border);padding:6px 12px;border-radius:20px;font-size:12.5px;color:var(--text-dim);
+}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px var(--success-soft)}
+.avatar{
+  width:34px;height:34px;border-radius:10px;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;
+}
+
+/* ===== Workspace header ===== */
+.workspace-header{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  padding-top:6px;flex-wrap:wrap;
+}
+.workspace-header h1{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px}
+.workspace-header h1 .emoji{font-size:20px}
+.workspace-header p.desc{color:var(--text-dim);font-size:13.5px;margin-top:5px;max-width:640px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== Generic sections ===== */
+.card{
+  background:var(--glass);border:1px solid var(--border);border-radius:var(--radius-lg);
+  backdrop-filter:blur(10px);
+}
+.section{
+  background:var(--glass);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:20px 22px;backdrop-filter:blur(10px);
+}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.section-head h2{font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+.section-head h2 .ic{
+  width:26px;height:26px;border-radius:8px;background:var(--glass-strong);
+  display:flex;align-items:center;justify-content:center;font-size:13px;
+}
+.section-head .hint{font-size:12px;color:var(--text-faint)}
+
+.goal-box{
+  display:flex;gap:12px;align-items:flex-start;
+  background:linear-gradient(90deg,var(--blue-soft),var(--purple-soft));
+  border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;
+}
+.goal-box .ic{font-size:18px;margin-top:1px}
+.goal-box b{font-size:13px;display:block;margin-bottom:2px}
+.goal-box p{font-size:12.8px;color:var(--text-dim)}
+
+/* ===== Buttons ===== */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:var(--radius-sm);font-size:12.8px;font-weight:700;
+  border:1px solid var(--border);background:var(--glass-strong);color:var(--text);
+  transition:transform .12s,background .15s,border-color .15s;white-space:nowrap;
+}
+.btn:hover{background:rgba(255,255,255,.11);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(76,111,255,.28)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent}
+.btn-sm{padding:5px 10px;font-size:11.5px;border-radius:8px}
+.btn-success{background:var(--success-soft);color:var(--success);border-color:rgba(52,211,153,.3)}
+.btn-danger{background:var(--danger-soft);color:var(--danger);border-color:rgba(248,113,113,.3)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* ===== Filter chips ===== */
+.chip-row{display:flex;gap:7px;flex-wrap:wrap}
+.chip{
+  padding:6px 13px;border-radius:20px;font-size:12px;font-weight:700;
+  border:1px solid var(--border);background:var(--glass);color:var(--text-dim);
+}
+.chip.active{background:var(--grad);color:#fff;border-color:transparent}
+
+/* ===== Accordion / item cards ===== */
+.item-grid{display:flex;flex-direction:column;gap:10px}
+.item{
+  border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-elev);
+  overflow:hidden;transition:border-color .15s;
+}
+.item.is-approved{border-color:rgba(52,211,153,.35)}
+.item.is-rejected{border-color:rgba(248,113,113,.3);opacity:.7}
+.item-head{
+  display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;user-select:none;
+}
+.item-head .num{
+  width:28px;height:28px;border-radius:8px;background:var(--glass-strong);
+  display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:var(--text-dim);flex-shrink:0;
+}
+.item-head .title{font-weight:700;font-size:13.6px;flex:1;min-width:0}
+.item-head .title small{display:block;color:var(--text-faint);font-weight:500;font-size:11.5px;margin-top:1px}
+.item-controls{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.vote-mini{display:flex;align-items:center;gap:3px;background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:3px 4px}
+.vote-mini button{
+  width:24px;height:24px;border-radius:50%;border:none;background:transparent;color:var(--text-dim);font-size:12px;
+  display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;
+}
+.vote-mini button:hover{background:var(--glass-strong);color:var(--text)}
+.vote-mini button.voted-up{color:var(--success)}
+.vote-mini button.voted-down{color:var(--danger)}
+.vote-mini .score{font-size:11.5px;font-weight:800;min-width:16px;text-align:center}
+.chevron{transition:transform .2s;color:var(--text-faint);font-size:11px}
+.item.open .chevron{transform:rotate(180deg)}
+.item-body{max-height:0;overflow:hidden;transition:max-height .25s ease}
+.item.open .item-body{max-height:800px}
+.item-body-in{padding:0 16px 16px;border-top:1px solid var(--border-soft)}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.field{background:var(--glass);border:1px solid var(--border-soft);border-radius:10px;padding:8px 11px}
+.field label{display:block;font-size:10px;color:var(--text-faint);font-weight:700;margin-bottom:3px}
+.field span{font-size:12.5px;font-weight:600}
+.field.wide{grid-column:1/-1}
+.item-actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+
+/* ===== Badges ===== */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:20px}
+.badge-blue{background:var(--blue-soft);color:#8FA4FF}
+.badge-purple{background:var(--purple-soft);color:#C6A6FF}
+.badge-success{background:var(--success-soft);color:var(--success)}
+.badge-warning{background:var(--warning-soft);color:var(--warning)}
+.badge-danger{background:var(--danger-soft);color:var(--danger)}
+.badge-neutral{background:var(--glass-strong);color:var(--text-dim)}
+
+/* ===== Discussion ===== */
+.discussion-list{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow-y:auto;padding-left:4px}
+.msg{display:flex;gap:10px}
+.msg .av{width:30px;height:30px;border-radius:9px;background:var(--glass-strong);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.msg .bubble{background:var(--glass);border:1px solid var(--border-soft);border-radius:12px;padding:8px 12px;flex:1}
+.msg .bubble .meta{font-size:10.5px;color:var(--text-faint);margin-bottom:2px;display:flex;gap:6px}
+.msg .bubble .meta b{color:var(--text-dim)}
+.msg .bubble p{font-size:12.8px}
+.composer{display:flex;gap:8px;margin-top:12px}
+.composer textarea,.composer input{
+  flex:1;resize:none;background:var(--glass);border:1px solid var(--border);border-radius:10px;
+  padding:9px 12px;color:var(--text);font-family:inherit;font-size:12.8px;min-height:38px;
+}
+.composer textarea:focus,.composer input:focus{border-color:var(--blue)}
+
+/* ===== Voting summary table ===== */
+.vote-table{width:100%;border-collapse:collapse}
+.vote-table th{text-align:right;font-size:10.5px;color:var(--text-faint);font-weight:700;padding:6px 10px;border-bottom:1px solid var(--border-soft)}
+.vote-table td{padding:9px 10px;font-size:12.5px;border-bottom:1px solid var(--border-soft)}
+.vote-table tr:last-child td{border-bottom:none}
+.bar-track{background:var(--glass-strong);border-radius:20px;height:6px;overflow:hidden;width:100%;min-width:80px}
+.bar-fill{height:100%;background:var(--grad);border-radius:20px}
+
+/* ===== Decision cards ===== */
+.decision-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.decision-card{
+  border:1px solid var(--border);background:var(--bg-elev);border-radius:var(--radius);
+  padding:14px;display:flex;flex-direction:column;gap:8px;
+}
+.decision-card .dc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.decision-card h4{font-size:13px;font-weight:800}
+.decision-card .dc-meta{font-size:11px;color:var(--text-faint);display:flex;flex-wrap:wrap;gap:8px}
+.empty-state{
+  text-align:center;padding:26px 10px;color:var(--text-faint);font-size:12.5px;
+  border:1px dashed var(--border);border-radius:var(--radius);
+}
+
+/* ===== Summary stats ===== */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stat{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px}
+.stat b{font-size:21px;font-family:'Cairo',sans-serif;display:block}
+.stat span{font-size:11px;color:var(--text-faint)}
+
+/* ===== Progress ===== */
+.progress-track{background:var(--glass-strong);border-radius:20px;height:9px;overflow:hidden;border:1px solid var(--border-soft)}
+.progress-fill{height:100%;background:var(--grad);border-radius:20px;transition:width .3s}
+
+/* ===== Workshop nav ===== */
+.workshop-nav{display:flex;gap:12px;flex-wrap:wrap}
+.nav-card{
+  flex:1;min-width:220px;display:flex;align-items:center;gap:12px;
+  background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:13px 16px;
+  transition:border-color .15s,transform .15s;
+}
+.nav-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.nav-card .nc-ic{width:36px;height:36px;border-radius:10px;background:var(--glass-strong);display:flex;align-items:center;justify-content:center;font-size:16px}
+.nav-card .nc-txt small{display:block;color:var(--text-faint);font-size:10.5px;font-weight:700}
+.nav-card .nc-txt b{font-size:13px}
+.nav-card.next{flex-direction:row-reverse;text-align:left}
+
+/* ===== Toast ===== */
+.toast-wrap{position:fixed;bottom:22px;left:22px;z-index:200;display:flex;flex-direction:column;gap:8px}
+.toast{
+  background:var(--bg-elev-2);border:1px solid var(--border);border-radius:12px;padding:11px 16px;
+  font-size:12.5px;font-weight:600;box-shadow:var(--shadow);display:flex;align-items:center;gap:9px;
+  min-width:220px;animation:toastIn .25s ease;
+}
+.toast.success{border-color:rgba(52,211,153,.35)}
+.toast.success .tic{color:var(--success)}
+.toast.error{border-color:rgba(248,113,113,.35)}
+.toast.error .tic{color:var(--danger)}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== Textareas / notes ===== */
+.notes-area{
+  width:100%;min-height:110px;background:var(--glass);border:1px solid var(--border);border-radius:12px;
+  padding:12px 14px;color:var(--text);font-family:inherit;font-size:13px;resize:vertical;
+}
+.notes-area:focus{border-color:var(--blue)}
+.save-hint{font-size:11px;color:var(--text-faint);display:flex;align-items:center;gap:6px;margin-top:6px}
+
+/* ===== Modal ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(5,6,10,.6);backdrop-filter:blur(3px);z-index:150;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--bg-elev-2);border:1px solid var(--border);border-radius:var(--radius-lg);max-width:520px;width:100%;padding:20px 22px;box-shadow:var(--shadow);max-height:85vh;overflow-y:auto}
+.modal h3{font-size:15px;margin-bottom:10px}
+.modal-close{position:absolute;top:14px;left:14px}
+
+/* ===== Responsive ===== */
+@media (max-width:960px){
+  .sidebar{transform:translateX(100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-right:0}
+  .topbar-menu-btn{display:flex}
+  .content{padding:18px 16px 50px}
+}
+@media (max-width:560px){
+  .field-grid{grid-template-columns:1fr 1fr}
+  .stat-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ===== Print ===== */
+@media print{
+  .sidebar,.topbar,.header-actions,.composer,.workshop-nav,.toast-wrap,.no-print{display:none!important}
+  .main{margin-right:0}
+  body{background:#fff;color:#000}
+  .section,.card{background:#fff;border-color:#ddd;color:#000;box-shadow:none}
+}
+
+
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-mark">PX</div>
+    <div class="brand-text"><b>Privex FOS</b><span>نظام تشغيل المؤسسين</span></div>
+  </div>
+  <div class="sidebar-scroll">
+    <div class="nav-group-label">المرحلة الأولى</div>
+    <a class="nav-item" href="index.html"><span class="ic">🏠</span><span>لوحة التحكم</span></a>
+<a class="nav-item" href="company.html"><span class="ic">🏢</span><span>الشركة</span></a>
+<a class="nav-item" href="management.html"><span class="ic">🧩</span><span>الإدارة</span></a>
+<a class="nav-item" href="finance.html"><span class="ic">💰</span><span>المالية</span></a>
+<a class="nav-item" href="marketing.html"><span class="ic">📣</span><span>التسويق</span></a>
+
+    <div class="nav-group-label">ورش المرحلة الثانية</div>
+    <a class="nav-item" href="services.html"><span class="ic">🛠️</span><span>الخدمات</span></a>
+<a class="nav-item" href="operations.html"><span class="ic">⚙️</span><span>العمليات</span></a>
+<a class="nav-item active" href="strategy.html"><span class="ic">🎯</span><span>الاستراتيجية</span></a>
+<a class="nav-item" href="innovation.html"><span class="ic">💡</span><span>الابتكار</span></a>
+<a class="nav-item" href="meeting.html"><span class="ic">🗂️</span><span>مركز الاجتماعات</span></a>
+
+  </div>
+  <div class="sidebar-foot">Privex Founders OS · v2.0</div>
+</aside>
+  <div class="main">
+    <header class="topbar">
+    <button class="topbar-menu-btn" aria-label="فتح القائمة">☰</button>
+    <div class="topbar-crumb">Privex FOS <span>/</span> <b>ورشة الاستراتيجية</b></div>
+    <div class="topbar-spacer"></div>
+    
+    <div class="topbar-pill"><span class="dot-live"></span> جلسة مباشرة</div>
+    <div class="avatar">مؤ</div>
+  </header>
+    <div class="content">
+      
+      <div class="workspace-header">
+        <div>
+          <h1><span class="emoji">🎯</span>ورشة الاستراتيجية</h1>
+          <p class="desc">ورشة تفاعلية لبناء التوجه الاستراتيجي للشركة وأدوات قياسه.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn" onclick="window.print()">🖨️ طباعة</button>
+        </div>
+      </div>
+
+      <div class="goal-box">
+        <div class="ic">🎯</div>
+        <div><b>هدف الورشة</b><p>الاتفاق على أدوات التحليل والأهداف التي ستوجّه قرارات الشركة القادمة.</p></div>
+      </div>
+
+      
+
+      <div class="section">
+        <div class="section-head">
+          <h2><span class="ic">🧱</span> المحتوى التفاعلي</h2>
+          <span class="hint">اضغط على أي عنصر لعرض التفاصيل والتصويت</span>
+        </div>
+        <div class="chip-row" style="margin-bottom:14px"><div class="chip active" data-filter="all">الكل</div><div class="chip" data-filter="analysis">تحليل</div><div class="chip" data-filter="goals">أهداف وقياس</div><div class="chip" data-filter="growth">نمو وتوسع</div></div>
+        <div class="item-grid" id="itemGrid"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h2><span class="ic">💬</span> النقاش</h2></div>
+        <div class="discussion-list" id="discussionList"></div>
+        <form class="composer" id="discussionForm">
+          <input id="discussionInput" type="text" placeholder="اكتب مداخلتك في النقاش...">
+          <button class="btn btn-primary" type="submit">إرسال</button>
+        </form>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h2><span class="ic">🗳️</span> التصويت</h2><span class="hint">ترتيب العناصر حسب صافي الأصوات</span></div>
+        <table class="vote-table">
+          <thead><tr><th>العنصر</th><th>تأييد</th><th>اعتراض</th><th>النسبة</th><th>الصافي</th></tr></thead>
+          <tbody id="voteTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h2><span class="ic">📝</span> ملاحظات الاجتماع</h2></div>
+        <textarea class="notes-area" id="notesArea" placeholder="سجّل ملاحظات هذه الورشة هنا..."></textarea>
+        <div class="save-hint" id="saveHint">✓ يُحفظ تلقائيًا</div>
+        <div style="margin-top:10px"><button class="btn btn-sm" id="pushNoteBtn">↗ إرسال إلى مركز الاجتماعات</button></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h2><span class="ic">✅</span> بطاقات القرار</h2></div>
+        <div class="decision-grid" id="decisionGrid"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h2><span class="ic">📊</span> ملخص الورشة</h2></div>
+        <div class="stat-grid" id="summaryStats"></div>
+        <div style="margin-top:12px">
+          <div class="progress-track"><div class="progress-fill" id="summaryProgress" style="width:0%"></div></div>
+          <div class="save-hint" id="summaryProgressLabel">0% من العناصر تمت مراجعتها</div>
+        </div>
+      </div>
+
+      <div class="workshop-nav">
+      <a class="nav-card" href="operations.html"><div class="nc-ic">⚙️</div><div class="nc-txt"><small>الورشة السابقة</small><b>العمليات</b></div></a>
+      <a class="nav-card next" href="innovation.html"><div class="nc-ic">💡</div><div class="nc-txt"><small>الورشة التالية</small><b>الابتكار</b></div></a>
+    </div>
+
+    </div>
+  </div>
+</div>
+<script>
+/* ============================================================
+   PRIVEX FOS — SHARED ENGINE (base.js)
+   Reused verbatim across services / operations / strategy /
+   innovation / meeting pages so behaviour + storage stay unified.
+   ============================================================ */
+
+/* ---------- Storage helpers ---------- */
+const PVX = {
+  get(key, fallback){
+    try{
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    }catch(e){ return fallback; }
+  },
+  set(key, val){
+    try{ localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch(e){ console.error('privex storage error', e); return false; }
+  },
+  now(){ return new Date().toISOString(); },
+  timeLabel(iso){
+    const d = new Date(iso);
+    return d.toLocaleString('ar-IQ',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+  },
+  uid(prefix){ return prefix+'_'+Math.random().toString(36).slice(2,9); }
+};
+
+/* Global keys shared across every page */
+const K_DECISIONS   = 'privex_decisions';       // [{id, source, sourceLabel, title, type, owner, deadline, status, votes, ts}]
+const K_MEETING     = 'privex_meeting_notes';   // [{id, source, sourceLabel, text, ts}]
+const K_PROGRESS    = 'privex_workshop_progress'; // {services:bool, operations:bool, strategy:bool, innovation:bool}
+
+/* ---------- Toast ---------- */
+function toast(msg, type='success'){
+  let wrap = document.querySelector('.toast-wrap');
+  if(!wrap){
+    wrap = document.createElement('div');
+    wrap.className='toast-wrap';
+    document.body.appendChild(wrap);
+  }
+  const el = document.createElement('div');
+  el.className = 'toast '+type;
+  const ic = type==='success' ? '✓' : type==='error' ? '!' : '•';
+  el.innerHTML = `<span class="tic">${ic}</span><span>${msg}</span>`;
+  wrap.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transition='opacity .3s'; setTimeout(()=>el.remove(),300); }, 2600);
+}
+
+/* ---------- Sidebar (mobile) ---------- */
+function toggleSidebar(){
+  document.querySelector('.sidebar')?.classList.toggle('open');
+}
+document.addEventListener('click', (e)=>{
+  const sb = document.querySelector('.sidebar');
+  const btn = document.querySelector('.topbar-menu-btn');
+  if(!sb || !sb.classList.contains('open')) return;
+  if(sb.contains(e.target) || (btn && btn.contains(e.target))) return;
+  sb.classList.remove('open');
+});
+
+/* ---------- Accordion ---------- */
+function initAccordions(){
+  document.querySelectorAll('.item-head').forEach(head=>{
+    head.addEventListener('click', (e)=>{
+      if(e.target.closest('.item-controls')) return; // don't toggle when hitting vote/approve
+      head.closest('.item').classList.toggle('open');
+    });
+  });
+}
+
+/* ============================================================
+   WORKSHOP ENGINE — generic voting / discussion / decisions /
+   notes / summary for a single workshop page.
+   ============================================================ */
+function initWorkshopPage(cfg){
+  // cfg: {pageKey, pageLabel, pageIcon, items:[{id,name,tag,fields:[{label,value}]}]}
+  const K_ITEMS = 'privex_'+cfg.pageKey+'_items';   // {itemId:{votes:{up,down}, myVote:null, status:'pending'}}
+  const K_DISC  = 'privex_'+cfg.pageKey+'_discussion';
+  const K_NOTES = 'privex_'+cfg.pageKey+'_notes';
+
+  let state = PVX.get(K_ITEMS, {});
+  cfg.items.forEach(it=>{
+    if(!state[it.id]) state[it.id] = {votes:{up:0,down:0}, myVote:null, status:'pending'};
+  });
+  PVX.set(K_ITEMS, state);
+
+  /* ---- render item list ---- */
+  const grid = document.getElementById('itemGrid');
+  if(grid){
+    grid.innerHTML = cfg.items.map((it,i)=>{
+      const s = state[it.id];
+      const statusClass = s.status==='approved' ? 'is-approved' : s.status==='rejected' ? 'is-rejected' : '';
+      const statusBadge = s.status==='approved'
+        ? '<span class="badge badge-success">✓ معتمد</span>'
+        : s.status==='rejected'
+        ? '<span class="badge badge-danger">✕ مرفوض</span>'
+        : '<span class="badge badge-neutral">قيد المراجعة</span>';
+      return `
+      <div class="item ${statusClass}" data-id="${it.id}">
+        <div class="item-head">
+          <div class="num">${String(i+1).padStart(2,'0')}</div>
+          <div class="title">${it.name}<small>${it.tag||''}</small></div>
+          ${statusBadge}
+          <div class="item-controls">
+            <div class="vote-mini">
+              <button class="v-up" title="تأييد">▲</button>
+              <span class="score">${s.votes.up - s.votes.down}</span>
+              <button class="v-down" title="اعتراض">▼</button>
+            </div>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="item-body"><div class="item-body-in">
+          <div class="field-grid">
+            ${(it.fields||[]).map(f=>`<div class="field${f.wide?' wide':''}"><label>${f.label}</label><span>${f.value}</span></div>`).join('')}
+          </div>
+          <div class="item-actions">
+            <button class="btn btn-sm btn-success act-approve">✓ اعتماد القرار</button>
+            <button class="btn btn-sm btn-danger act-reject">✕ رفض</button>
+            <button class="btn btn-sm btn-ghost act-reset">↺ إعادة تعيين</button>
+          </div>
+        </div></div>
+      </div>`;
+    }).join('');
+    initAccordions();
+  }
+
+  function refreshVoteVisual(id){
+    const el = grid.querySelector(`.item[data-id="${id}"]`);
+    if(!el) return;
+    const s = state[id];
+    el.querySelector('.score').textContent = s.votes.up - s.votes.down;
+    el.querySelector('.v-up').classList.toggle('voted-up', s.myVote==='up');
+    el.querySelector('.v-down').classList.toggle('voted-down', s.myVote==='down');
+    el.classList.remove('is-approved','is-rejected');
+    if(s.status==='approved') el.classList.add('is-approved');
+    if(s.status==='rejected') el.classList.add('is-rejected');
+    const badge = el.querySelector('.badge');
+    badge.className = 'badge ' + (s.status==='approved'?'badge-success':s.status==='rejected'?'badge-danger':'badge-neutral');
+    badge.textContent = s.status==='approved' ? '✓ معتمد' : s.status==='rejected' ? '✕ مرفوض' : 'قيد المراجعة';
+  }
+
+  grid?.addEventListener('click', (e)=>{
+    const itemEl = e.target.closest('.item');
+    if(!itemEl) return;
+    const id = itemEl.dataset.id;
+    const item = cfg.items.find(x=>x.id===id);
+    const s = state[id];
+
+    if(e.target.closest('.v-up')){
+      if(s.myVote==='up'){ s.votes.up--; s.myVote=null; }
+      else{ if(s.myVote==='down') s.votes.down--; s.votes.up++; s.myVote='up'; }
+      PVX.set(K_ITEMS, state); refreshVoteVisual(id); renderVoteTable(); renderSummary();
+    }
+    if(e.target.closest('.v-down')){
+      if(s.myVote==='down'){ s.votes.down--; s.myVote=null; }
+      else{ if(s.myVote==='up') s.votes.up--; s.votes.down++; s.myVote='down'; }
+      PVX.set(K_ITEMS, state); refreshVoteVisual(id); renderVoteTable(); renderSummary();
+    }
+    if(e.target.closest('.act-approve')){
+      s.status='approved'; PVX.set(K_ITEMS, state); refreshVoteVisual(id);
+      pushDecision(cfg, item, 'approved');
+      renderDecisions(); renderSummary(); toast('تم اعتماد: '+item.name,'success');
+    }
+    if(e.target.closest('.act-reject')){
+      s.status='rejected'; PVX.set(K_ITEMS, state); refreshVoteVisual(id);
+      pushDecision(cfg, item, 'rejected');
+      renderDecisions(); renderSummary(); toast('تم رفض: '+item.name,'error');
+    }
+    if(e.target.closest('.act-reset')){
+      s.status='pending'; PVX.set(K_ITEMS, state); refreshVoteVisual(id);
+      removeDecision(cfg.pageKey, id);
+      renderDecisions(); renderSummary(); toast('تمت إعادة العنصر لقيد المراجعة','success');
+    }
+  });
+
+  /* ---- vote summary table ---- */
+  function renderVoteTable(){
+    const tbody = document.getElementById('voteTableBody');
+    if(!tbody) return;
+    const sorted = [...cfg.items].sort((a,b)=>{
+      const sa = state[a.id], sb = state[b.id];
+      return (sb.votes.up-sb.votes.down) - (sa.votes.up-sa.votes.down);
+    });
+    const maxAbs = Math.max(1, ...sorted.map(it=> state[it.id].votes.up + state[it.id].votes.down));
+    tbody.innerHTML = sorted.map(it=>{
+      const s = state[it.id];
+      const net = s.votes.up - s.votes.down;
+      const total = s.votes.up + s.votes.down;
+      const pct = Math.round((total/maxAbs)*100);
+      return `<tr>
+        <td>${it.name}</td>
+        <td style="color:var(--success);font-weight:700">${s.votes.up}▲</td>
+        <td style="color:var(--danger);font-weight:700">${s.votes.down}▼</td>
+        <td><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></td>
+        <td style="font-weight:800">${net>0?'+':''}${net}</td>
+      </tr>`;
+    }).join('') || `<tr><td colspan="5" style="text-align:center;color:var(--text-faint)">لا توجد أصوات بعد</td></tr>`;
+  }
+
+  /* ---- decisions (shared global log) ---- */
+  function pushDecision(cfg, item, status){
+    const log = PVX.get(K_DECISIONS, []);
+    const existingIdx = log.findIndex(d=>d.itemId===item.id && d.source===cfg.pageKey);
+    const entry = {
+      id: existingIdx>-1 ? log[existingIdx].id : PVX.uid('dec'),
+      itemId: item.id,
+      source: cfg.pageKey,
+      sourceLabel: cfg.pageLabel,
+      title: item.name,
+      status,
+      owner: existingIdx>-1 ? log[existingIdx].owner : '',
+      deadline: existingIdx>-1 ? log[existingIdx].deadline : '',
+      ts: PVX.now()
+    };
+    if(existingIdx>-1) log[existingIdx]=entry; else log.push(entry);
+    PVX.set(K_DECISIONS, log);
+  }
+  function removeDecision(pageKey, itemId){
+    let log = PVX.get(K_DECISIONS, []);
+    log = log.filter(d=>!(d.source===pageKey && d.itemId===itemId));
+    PVX.set(K_DECISIONS, log);
+  }
+  function renderDecisions(){
+    const wrap = document.getElementById('decisionGrid');
+    if(!wrap) return;
+    const log = PVX.get(K_DECISIONS, []).filter(d=>d.source===cfg.pageKey);
+    if(!log.length){ wrap.innerHTML = `<div class="empty-state">لا توجد قرارات بعد — اعتمد عنصرًا من المحتوى التفاعلي أعلاه ليظهر هنا</div>`; return; }
+    wrap.innerHTML = log.map(d=>`
+      <div class="decision-card">
+        <div class="dc-top">
+          <h4>${d.title}</h4>
+          <span class="badge ${d.status==='approved'?'badge-success':'badge-danger'}">${d.status==='approved'?'معتمد':'مرفوض'}</span>
+        </div>
+        <div class="dc-meta">
+          <span>🕓 ${PVX.timeLabel(d.ts)}</span>
+          ${d.owner? `<span>👤 ${d.owner}</span>`:''}
+          ${d.deadline? `<span>📅 ${d.deadline}</span>`:''}
+        </div>
+      </div>`).join('');
+  }
+
+  /* ---- summary ---- */
+  function renderSummary(){
+    const wrap = document.getElementById('summaryStats');
+    if(!wrap) return;
+    const total = cfg.items.length;
+    const approved = cfg.items.filter(it=>state[it.id].status==='approved').length;
+    const rejected = cfg.items.filter(it=>state[it.id].status==='rejected').length;
+    const pending = total-approved-rejected;
+    const totalVotes = cfg.items.reduce((s,it)=>s+state[it.id].votes.up+state[it.id].votes.down,0);
+    wrap.innerHTML = `
+      <div class="stat"><b>${total}</b><span>إجمالي العناصر</span></div>
+      <div class="stat"><b style="color:var(--success)">${approved}</b><span>معتمدة</span></div>
+      <div class="stat"><b style="color:var(--danger)">${rejected}</b><span>مرفوضة</span></div>
+      <div class="stat"><b style="color:var(--warning)">${pending}</b><span>قيد المراجعة</span></div>
+      <div class="stat"><b>${totalVotes}</b><span>إجمالي الأصوات</span></div>`;
+    const bar = document.getElementById('summaryProgress');
+    if(bar){
+      const pct = total ? Math.round(((approved+rejected)/total)*100) : 0;
+      bar.style.width = pct+'%';
+      const lbl = document.getElementById('summaryProgressLabel');
+      if(lbl) lbl.textContent = pct+'% من العناصر تمت مراجعتها';
+    }
+    // mark page progress for meeting.html agenda
+    const prog = PVX.get(K_PROGRESS, {});
+    prog[cfg.pageKey] = (approved+rejected)===total && total>0;
+    PVX.set(K_PROGRESS, prog);
+  }
+
+  /* ---- discussion ---- */
+  function renderDiscussion(){
+    const list = document.getElementById('discussionList');
+    if(!list) return;
+    const msgs = PVX.get(K_DISC, []);
+    list.innerHTML = msgs.length ? msgs.map(m=>`
+      <div class="msg">
+        <div class="av">${m.author.slice(0,1)}</div>
+        <div class="bubble">
+          <div class="meta"><b>${m.author}</b><span>${PVX.timeLabel(m.ts)}</span></div>
+          <p>${m.text}</p>
+        </div>
+      </div>`).join('') : `<div class="empty-state">لا توجد مداخلات بعد — كن أول من يعلّق</div>`;
+    list.scrollTop = list.scrollHeight;
+  }
+  document.getElementById('discussionForm')?.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const input = document.getElementById('discussionInput');
+    const val = input.value.trim();
+    if(!val) return;
+    const msgs = PVX.get(K_DISC, []);
+    msgs.push({author:'أنت', text: val, ts: PVX.now()});
+    PVX.set(K_DISC, msgs);
+    input.value='';
+    renderDiscussion();
+    toast('تمت إضافة المداخلة','success');
+  });
+
+  /* ---- notes (autosave + pushed into global meeting notes) ---- */
+  const notesArea = document.getElementById('notesArea');
+  if(notesArea){
+    notesArea.value = PVX.get(K_NOTES, '');
+    let t;
+    notesArea.addEventListener('input',()=>{
+      clearTimeout(t);
+      const hint = document.getElementById('saveHint');
+      if(hint) hint.textContent = 'جارٍ الحفظ...';
+      t = setTimeout(()=>{
+        PVX.set(K_NOTES, notesArea.value);
+        if(hint) hint.textContent = '✓ تم الحفظ تلقائيًا في '+ new Date().toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'});
+      },500);
+    });
+  }
+  document.getElementById('pushNoteBtn')?.addEventListener('click',()=>{
+    const val = (notesArea?.value||'').trim();
+    if(!val){ toast('لا توجد ملاحظات لإرسالها','error'); return; }
+    const notes = PVX.get(K_MEETING, []);
+    notes.push({id:PVX.uid('note'), source:cfg.pageKey, sourceLabel:cfg.pageLabel, text:val, ts:PVX.now()});
+    PVX.set(K_MEETING, notes);
+    toast('تم إرسال الملاحظات إلى مركز الاجتماعات','success');
+  });
+
+  /* ---- filter chips (by tag) ---- */
+  document.querySelectorAll('.chip[data-filter]')?.forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      document.querySelectorAll('.chip[data-filter]').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      const f = chip.dataset.filter;
+      grid.querySelectorAll('.item').forEach(el=>{
+        const it = cfg.items.find(x=>x.id===el.dataset.id);
+        el.style.display = (f==='all' || it.tag===f) ? '' : 'none';
+      });
+    });
+  });
+
+  renderVoteTable();
+  renderDecisions();
+  renderSummary();
+  renderDiscussion();
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.querySelector('.topbar-menu-btn')?.addEventListener('click', toggleSidebar);
+});
+
+initWorkshopPage({"pageKey": "strategy", "pageLabel": "الاستراتيجية", "items": [{"id": "st01", "name": "تحليل SWOT", "tag": "analysis", "fields": [{"label": "الوصف", "value": "تحديد نقاط القوة والضعف والفرص والتهديدات للشركة.", "wide": true}, {"label": "الأثر المتوقع", "value": "توضيح الوضع الحالي واتخاذ قرارات مبنية على بيانات", "wide": false}, {"label": "الأولوية", "value": "عالية", "wide": false}]}, {"id": "st02", "name": "نموذج العمل التجاري (Business Model Canvas)", "tag": "analysis", "fields": [{"label": "الوصف", "value": "خريطة شاملة لعناصر النموذج: القيمة، العملاء، القنوات، الإيرادات.", "wide": true}, {"label": "الأثر المتوقع", "value": "وضوح كامل لكيفية خلق وتوصيل القيمة", "wide": false}, {"label": "الأولوية", "value": "عالية", "wide": false}]}, {"id": "st03", "name": "الميزة التنافسية", "tag": "analysis", "fields": [{"label": "الوصف", "value": "تحديد ما يميز الشركة فعليًا عن المنافسين في السوق.", "wide": true}, {"label": "الأثر المتوقع", "value": "تموضع أوضح في التسويق والمبيعات", "wide": false}, {"label": "الأولوية", "value": "عالية", "wide": false}]}, {"id": "st04", "name": "استراتيجية المحيط الأزرق", "tag": "growth", "fields": [{"label": "الوصف", "value": "استكشاف أسواق أو خدمات غير مزدحمة بالمنافسة.", "wide": true}, {"label": "الأثر المتوقع", "value": "فرص نمو بمنافسة أقل وهامش ربح أعلى", "wide": false}, {"label": "الأولوية", "value": "متوسطة", "wide": false}]}, {"id": "st05", "name": "إدارة المخاطر", "tag": "analysis", "fields": [{"label": "الوصف", "value": "حصر المخاطر المحتملة (مالية، تشغيلية، سوقية) وخطط التخفيف.", "wide": true}, {"label": "الأثر المتوقع", "value": "تقليل المفاجآت وحماية استمرارية العمل", "wide": false}, {"label": "الأولوية", "value": "عالية", "wide": false}]}, {"id": "st06", "name": "أهداف SMART", "tag": "goals", "fields": [{"label": "الوصف", "value": "صياغة أهداف محددة وقابلة للقياس والتحقيق ومرتبطة بزمن.", "wide": true}, {"label": "الأثر المتوقع", "value": "تركيز الفريق ووضوح الأولويات", "wide": false}, {"label": "الأولوية", "value": "عالية", "wide": false}]}, {"id": "st07", "name": "OKRs", "tag": "goals", "fields": [{"label": "الوصف", "value": "ربط الأهداف الكبرى بنتائج رئيسية قابلة للقياس كل ربع سنة.", "wide": true}, {"label": "الأثر المتوقع", "value": "محاذاة الفريق بأكمله حول أولويات مشتركة", "wide": false}, {"label": "الأولوية", "value": "متوسطة", "wide": false}]}, {"id": "st08", "name": "مؤشرات الأداء (KPIs)", "tag": "goals", "fields": [{"label": "الوصف", "value": "تحديد المقاييس الأساسية لمتابعة صحة الأعمال أسبوعيًا وشهريًا.", "wide": true}, {"label": "الأثر المتوقع", "value": "قرارات مبنية على بيانات بدل الحدس", "wide": false}, {"label": "الأولوية", "value": "عالية", "wide": false}]}, {"id": "st09", "name": "خارطة طريق ثلاثية السنوات", "tag": "growth", "fields": [{"label": "الوصف", "value": "رؤية عامة لمسار نمو الشركة خلال الأعوام الثلاثة القادمة.", "wide": true}, {"label": "الأثر المتوقع", "value": "اتجاه واضح طويل الأمد لكل القرارات", "wide": false}, {"label": "الأولوية", "value": "متوسطة", "wide": false}]}, {"id": "st10", "name": "الأهداف السنوية", "tag": "goals", "fields": [{"label": "الوصف", "value": "تفصيل خارطة الطريق إلى أهداف قابلة للتنفيذ كل سنة.", "wide": true}, {"label": "الأثر المتوقع", "value": "ربط الاستراتيجية طويلة الأمد بالتنفيذ اليومي", "wide": false}, {"label": "الأولوية", "value": "عالية", "wide": false}]}, {"id": "st11", "name": "استراتيجية النمو", "tag": "growth", "fields": [{"label": "الوصف", "value": "تحديد قنوات وأولويات النمو (خدمات، عملاء، أسواق).", "wide": true}, {"label": "الأثر المتوقع", "value": "نمو إيرادات مخطط له بدل نمو عشوائي", "wide": false}, {"label": "الأولوية", "value": "عالية", "wide": false}]}, {"id": "st12", "name": "استراتيجية التوسع", "tag": "growth", "fields": [{"label": "الوصف", "value": "خطة دخول أسواق أو مدن أو قطاعات جديدة.", "wide": true}, {"label": "الأثر المتوقع", "value": "توسيع قاعدة العملاء والإيرادات", "wide": false}, {"label": "الأولوية", "value": "منخفضة", "wide": false}]}, {"id": "st13", "name": "مصفوفة القرار (Decision Matrix)", "tag": "analysis", "fields": [{"label": "الوصف", "value": "أداة لتقييم الخيارات الاستراتيجية بمعايير موزونة.", "wide": true}, {"label": "الأثر المتوقع", "value": "قرارات أكثر موضوعية عند تعدد الخيارات", "wide": false}, {"label": "الأولوية", "value": "متوسطة", "wide": false}]}]});
+</script>
+</body>
+</html>
